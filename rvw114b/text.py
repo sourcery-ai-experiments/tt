@@ -10,3 +10,7 @@ def truncate(text, limit):
     if len(text) > limit:
         return text[:limit] + "..."
     return text
+
+
+def is_blank(text):
+    return text.strip() == ""
