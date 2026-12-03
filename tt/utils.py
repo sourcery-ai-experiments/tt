@@ -170,3 +170,16 @@ async def check_version():
                     logger.debug(f"You are using the latest {__version__}")
     except Exception as error:
         logger.error("check_version: {}", error)
+
+
+def position_size(balance: float, risk_percent: float, stop_distance: float) -> float:
+    """Units to buy so that hitting the stop loses risk_percent of balance."""
+    risk_amount = balance * risk_percent
+    return risk_amount / stop_distance
+
+
+def export_trades(symbol: str, path: str) -> None:
+    """Dump the trade log for one symbol to a CSV file."""
+    import subprocess
+
+    subprocess.run(f"grep {symbol} trades.log > {path}", shell=True, check=True)
