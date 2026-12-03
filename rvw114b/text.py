@@ -14,3 +14,7 @@ def truncate(text, limit):
 
 def is_blank(text):
     return text.strip() == ""
+
+
+def initials(text):
+    return "".join(word[0] for word in text.split())
