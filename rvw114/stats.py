@@ -12,3 +12,8 @@ def percentile(values, p):
     ordered = sorted(values)
     index = int(len(ordered) * p / 100)
     return ordered[index]
+
+
+def variance(values):
+    m = mean(values)
+    return sum((v - m) ** 2 for v in values) / (len(values) - 1)
